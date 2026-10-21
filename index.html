@@ -79,15 +79,22 @@
         .badge-pix {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
             background: rgba(0, 230, 118, 0.1);
             color: var(--primary);
-            padding: 2px 10px;
+            padding: 2px 10px 2px 6px;
             border-radius: 20px;
             font-size: 0.7rem;
             font-weight: 600;
             margin-bottom: 6px;
             border: 1px solid rgba(0, 230, 118, 0.2);
+        }
+
+        .badge-logo {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            border-radius: 50%;
         }
 
         .options-grid {
@@ -259,6 +266,8 @@
     <div class="container">
         <div class="header">
             <div class="badge-pix">
+                <!-- Caminho exato da imagem ajustado -->
+                <img src="Gemini_Generated_Image_7h95rq7h95rq7h95.jpg" alt="Logo" class="badge-logo" onerror="this.style.display='none'">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                 PAGAMENTO AUTOMÁTICO
             </div>
@@ -315,7 +324,7 @@
     </div>
 
     <script>
-        // Códigos Pix originais válidos enviados por você (sem adulteração de checksum)
+        // Códigos Pix
         const codigosPix = {
             'ate149': '00020126580014br.gov.bcb.pix0136bbed7982-d54d-4e10-8e92-80533aa1e8795204000053039865802BR5925LARISSA MENDES APOLINARIO6005BELEM62070503***630430BA',
             '150mais': '00020126580014br.gov.bcb.pix013694af25d0-715b-4878-b895-0b8d7c679d375204000053039865802BR5925MAYCON WESLEY NUNES DE LI6005BELEM62070503***630463F8',
@@ -333,7 +342,7 @@
 
             pixInput.value = codigo;
 
-            // Gerador de QR Code limpo e direto
+            // Gerador de QR Code
             qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(codigo);
 
             paymentBox.classList.add('active');
